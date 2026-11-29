@@ -22,6 +22,7 @@ graph LR
     subgraph AWS[dev-emu]
         CloudFront
         WAF
+        S3
         subgraph VPC[dev-emu-vpc]
             VPCOrigin
             VPCES3
