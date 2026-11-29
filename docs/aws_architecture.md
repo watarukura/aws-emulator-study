@@ -25,7 +25,7 @@ graph LR
         CloudFront
         WAF
         VPCOrigin
-        
+
         subgraph PublicSubnet[dev-public-1a/c]
             NATGW
         end
@@ -40,7 +40,7 @@ graph LR
 
 %% Connections 
     User --> CloudFront --> VPCOrigin --> ALB --> ECS
-    CloudFront -- WAF
+    CloudFront --- WAF
     ECS --> NATGW ---> Externals
     ECS -->VPCES3 --> S3
     ECS --> RDS
