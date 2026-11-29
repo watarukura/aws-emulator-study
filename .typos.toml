@@ -1,0 +1,11 @@
+[files]
+extend-exclude = ["data.tf", "import.tf"]
+
+[default.extend-words]
+kms = "kms"
+
+[default]
+extend-ignore-identifiers-re = [
+  "E[0-9A-Z]{12}", # cloudfront distribution id
+  "_[0-9a-f]{32}", # ACM certificate validation CNAME token
+]

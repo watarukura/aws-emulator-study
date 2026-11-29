@@ -19,10 +19,14 @@ terraform {
 provider "aws" {
   region = "ap-northeast-1"
 
-  #default_tags {
-  #  tags = {
-  #    Env              = "stg"
-  #    TerraformManaged = "true"
-  #  }
-  #}
+  skip_credentials_validation = true
+  skip_requesting_account_id  = true
+  s3_use_path_style           = true
+
+  default_tags {
+    tags = {
+      Env              = "stg"
+      TerraformManaged = "true"
+    }
+  }
 }

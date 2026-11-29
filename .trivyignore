@@ -1,0 +1,2 @@
+AWS-0090 (MEDIUM): Bucket does not have versioning enabled
+AWS-0132 (HIGH): Bucket does not encrypt data with a customer managed key.
