@@ -19,25 +19,25 @@ graph LR
     NATGW[NAT Gateway]
     VPCES3[S3 Gateway Endpoint]
 %% VPC and Subnets as subgraph
-    subgraph VPC[dev-emu-vpc]
-        NATGW
-        VPCES3
+    subgraph AWS[dev-emu]
         CloudFront
         WAF
-        VPCOrigin
+        VPCES3
+        subgraph VPC[dev-emu-vpc]
+            VPCOrigin
 
-        subgraph PublicSubnet[dev-public-1a/c]
-            NATGW
-        end
-        subgraph PrivateSubnetApp[dev-private-app-1a/c]
-            ALB
-            ECS
-        end
-        subgraph PrivateSubnetDB[dev-private-db-1a/c]
-            RDS
-        end
-    end
-
+            subgraph PublicSubnet[dev-public-1a/c]
+                NATGW
+            end
+            subgraph PrivateSubnetApp[dev-private-app-1a/c]
+                ALB
+                ECS
+            end
+            subgraph PrivateSubnetDB[dev-private-db-1a/c]
+                RDS
+            end
+         end
+     end
 %% Connections 
     User --> CloudFront --> VPCOrigin --> ALB --> ECS
     CloudFront --- WAF
