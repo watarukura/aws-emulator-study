@@ -22,10 +22,9 @@ graph LR
     subgraph AWS[dev-emu]
         CloudFront
         WAF
-        VPCES3
         subgraph VPC[dev-emu-vpc]
             VPCOrigin
-
+            VPCES3
             subgraph PublicSubnet[dev-public-1a/c]
                 NATGW
             end
@@ -42,6 +41,6 @@ graph LR
     User --> CloudFront --> VPCOrigin --> ALB --> ECS
     CloudFront --- WAF
     ECS --> NATGW ---> Externals
-    ECS -->VPCES3 --> S3
+    ECS --> VPCES3 --> S3
     ECS --> RDS
 ```
