@@ -1,0 +1,15 @@
+services:
+  aws-emulator:
+    build:
+      dockerfile: ./Dockerfile
+    environment:
+      HOME: ${HOME}
+      EMULATOR_TELEMETRY: "off"
+    command: ["-p", "9297"]
+    ports:
+      - "127.0.0.1:9297:9297"
+    volumes:
+      - ${HOME}/.aws/emulator:${HOME}/.aws/emulator
+    mem_limit: 2g
+    memswap_limit: 2g
+

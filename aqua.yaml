@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/aqua-yaml.json
+# aqua - Declarative CLI Version Manager
+# https://aquaproj.github.io/
+# checksum:
+#   enabled: true
+#   require_checksum: true
+#   supported_envs:
+#   - all
+registries:
+- type: standard
+  ref: v4.596.0 # renovate: depName=aquaproj/aqua-registry
+packages:
+- name: hashicorp/terraform@v1.17.2
+- name: direnv/direnv@v2.38.2
+- name: AlexNabokikh/tfsort@v0.7.5
+- name: evilmartians/lefthook@v2.2.4
+- name: terraform-linters/tflint@v0.66.0
+- name: aquasecurity/trivy@v0.76.2
+- name: jdx/jactionlint@v2.7.0
+- name: google/yamlfmt@v0.21.0
+- name: betterleaks/betterleaks@v1.10.1
