@@ -1,0 +1,58 @@
+---
+name: dev apply
+on:
+  pull_request:
+    paths:
+      - envs/**/*.tf
+      - modules/**/*.tf
+    types:
+      - opened
+      - synchronize
+      - reopened
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  HEAD_REF: ${{ github.head_ref }}
+jobs:
+  terraform:
+    name: Terraform apply
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: write
+      issues: write
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        dir: ["envs/dev/network"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/share/aquaproj-aqua
+          key: v2-aqua-installer-${{runner.os}}-${{runner.arch}}-${{hashFiles('aqua.yaml')}}
+          restore-keys: |
+            v2-aqua-installer-${{runner.os}}-${{runner.arch}}-
+      - uses: aquaproj/aqua-installer@611554c6f0137ba41c8dd15aca8bee82504ea461 # v4.1.1
+        with:
+          aqua_version: v2.66.1
+      - name: Setup aws-emulator
+        run: |
+          docker compose up -d
+          direnv allow
+      - name: Terraform apply
+        working-directory: ${{ matrix.dir }}
+        run: |
+          terraform init
+          tfcmt -var "target:${MATRIX_DIR}" apply -- terraform apply -auto-approve
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MATRIX_DIR: ${{ matrix.dir }}
+
