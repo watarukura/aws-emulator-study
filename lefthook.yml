@@ -1,42 +1,46 @@
-# EXAMPLE USAGE:
-#
-#   Refer for explanation to following link:
-#   https://lefthook.dev/configuration/
-#
-# pre-push:
-#   jobs:
-#     - name: packages audit
-#       tags:
-#         - frontend
-#         - security
-#       run: yarn audit
-#
-#     - name: gems audit
-#       tags:
-#         - backend
-#         - security
-#       run: bundle audit
-#
-# pre-commit:
-#   parallel: true
-#   jobs:
-#     - run: yarn eslint {staged_files}
-#       glob: "*.{js,ts,jsx,tsx}"
-#
-#     - name: rubocop
-#       glob: "*.rb"
-#       exclude:
-#         - config/application.rb
-#         - config/routes.rb
-#       run: bundle exec rubocop --force-exclusion -- {all_files}
-#
-#     - name: govet
-#       files: git ls-files -m
-#       glob: "*.go"
-#       run: go vet -- {files}
-#
-#     - script: "hello.js"
-#       runner: node
-#
-#     - script: "hello.go"
-#       runner: go run
+---
+pre-commit:
+  parallel: true
+  commands:
+    typos:
+      run: typos --config .typos.toml .
+    actionlint:
+      root: ".github/workflows"
+      glob: "*.{yml,yaml}"
+      run: jactionlint
+    yamlfmt:
+      glob: "*.{yml,yaml}"
+      run: yamlfmt -conf .yamlfmt.yml .
+    secret:
+      run: betterleaks git . --no-banner
+    trivy_misconfig:
+      run: |
+        trivy fs --scanners misconfig \
+          --severity MEDIUM,HIGH,CRITICAL \
+          --ignorefile ./.trivyignore \
+          --exit-code 1 .
+    tffmt:
+      glob: "*.{tf,hcl}"
+      run: |
+        terraform fmt -recursive
+    tflint:
+      glob: "*.{tf,hcl}"
+      run: tflint --config $(PWD)/.tflint.hcl --recursive
+    tfsort:
+      glob: "variables.tf"
+      run: find . -type f -name variables.tf -exec tfsort {} +
+bump:
+  parallel: true
+  commands:
+    aqua:
+      run: aqua upa && aqua up
+    pinact:
+      run: pinact run -u
+    tflint:
+      run: |
+        latest_version=$(gh api \
+          -H "Accept: application/vnd.github+json" \
+          -H "X-GitHub-Api-Version: 2022-11-28" \
+          /repos/terraform-linters/tflint-ruleset-aws/releases/latest \
+          --jq .tag_name | tr -d 'v')
+        gsed -i 's/version = "[0-9\.]*"/version = "'"$latest_version"'"/' .tflint.hcl
