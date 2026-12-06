@@ -14,7 +14,8 @@ graph LR
     ALB
     ECS[ECS Service]
 %% database
-    RDS
+    RDS[RDS Aurora\nPostgreSQL]
+    ElastiCache[ElastiCache\nValkey]
 %% network
     NATGW[NAT Gateway]
     VPCES3[S3 Gateway Endpoint]
@@ -35,6 +36,7 @@ graph LR
             end
             subgraph PrivateSubnetDB[dev-private-db-1a/c]
                 RDS
+                ElastiCache
             end
          end
      end
