@@ -44,10 +44,11 @@ terraform.rc
 # planout
 
 # project
-.terraform/
 .terraform.lock.hcl
+.aws/emulator/
 .idea/
 .ark/
+.claude/
 .cursor/
 .junie/
 AGENTS.md

@@ -17,18 +17,13 @@ env:
 jobs:
   terraform:
     name: Terraform apply
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
     permissions:
       id-token: write
       contents: read
       pull-requests: write
       issues: write
-    strategy:
-      max-parallel: 5
-      fail-fast: false
-      matrix:
-        dir: ["envs/dev/network"]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -45,14 +40,58 @@ jobs:
           aqua_version: v2.66.1
       - name: Setup aws-emulator
         run: |
-          docker compose up -d
-          direnv allow
-      - name: Terraform apply
-        working-directory: ${{ matrix.dir }}
+          mkdir -p "$GITHUB_WORKSPACE/.aws/emulator"
+          AWS_EMULATOR_UID="$(id -u)" AWS_EMULATOR_GID="$(id -g)" docker compose up -d
+      - name: Wait for AWS Emulator
+        run: |
+          set -xv
+          count=0
+          while [[ $count -lt 60 ]]; do
+            if [ -f "$GITHUB_WORKSPACE/.aws/emulator/9297/ca.pem" ] &&
+               curl -fsS \
+                 --cacert "$GITHUB_WORKSPACE/.aws/emulator/9297/ca.pem" \
+                 https://127.0.0.1:9297/__admin/health; then
+              echo "AWS Emulator is ready"
+              exit 0
+            fi
+
+            count=$((count + 1))
+            sleep 2
+          done
+
+          docker compose logs aws-emulator
+          exit 1
+      - name: Direnv export
+        run: |
+          direnv allow .
+          direnv export gha >"$GITHUB_ENV"
+      - name: Terraform apply(network)
+        working-directory: envs/dev/network
         run: |
           terraform init
-          tfcmt -var "target:${MATRIX_DIR}" apply -- terraform apply -auto-approve
+          tfcmt -var "target:envs/dev/network" apply -- terraform apply -auto-approve
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MATRIX_DIR: ${{ matrix.dir }}
+      - name: Terraform apply(compute)
+        working-directory: envs/dev/compute
+        run: |
+          terraform init
+          tfcmt -var "target:envs/dev/compute" apply -- terraform apply -auto-approve
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Terraform apply(cdn)
+        working-directory: envs/dev/cdn
+        run: |
+          terraform init
+          tfcmt -var "target:envs/dev/cdn" apply -- terraform apply -auto-approve
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Terraform apply(database)
+        working-directory: envs/dev/database
+        run: |
+          terraform init
+          tfcmt -var "target:envs/dev/database" apply -- terraform apply -auto-approve
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
