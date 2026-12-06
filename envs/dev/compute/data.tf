@@ -1,30 +1,9 @@
-data "aws_vpc" "dev" {
-  filter {
-    name   = "tag:Name"
-    values = ["dev-emu-vpc"]
-  }
-}
+data "terraform_remote_state" "network" {
+  backend = "s3"
 
-data "aws_subnet" "private_app_1a" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.dev.id]
-  }
-
-  filter {
-    name   = "cidr-block"
-    values = ["10.0.3.0/24"]
-  }
-}
-
-data "aws_subnet" "private_app_1c" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.dev.id]
-  }
-
-  filter {
-    name   = "cidr-block"
-    values = ["10.0.4.0/24"]
+  config = {
+    bucket = "000000000000-tfstate"
+    key    = "dev/network.tfstate"
+    region = "ap-northeast-1"
   }
 }
