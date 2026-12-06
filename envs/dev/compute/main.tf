@@ -10,6 +10,6 @@ module "compute" {
   product                 = "emu"
   vpc_cidr                = data.aws_vpc.dev.cidr_block
   vpc_id                  = data.aws_vpc.dev.id
-  alb_domain_name         = "emu.example.com"
-  application_domain_name = "alb.emu.example.com"
+  alb_domain_name         = "alb.emu.example.com"
+  application_domain_name = "emu.example.com"
 }
