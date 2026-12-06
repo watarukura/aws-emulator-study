@@ -40,6 +40,7 @@ jobs:
           aqua_version: v2.66.1
       - name: Setup aws-emulator
         run: |
+          mkdir -p "$HOME/.aws/emulator"
           docker compose up -d
           direnv allow .
           direnv export gha >"$GITHUB_ENV"
