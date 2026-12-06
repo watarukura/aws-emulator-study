@@ -44,6 +44,7 @@ jobs:
           docker compose up -d
       - name: Wait for AWS Emulator
         run: |
+          set -xv
           count=0
           while [[ $count -lt 60 ]]; do
             if [ -f "$HOME/.aws/emulator/9297/ca.pem" ] &&
@@ -58,7 +59,7 @@ jobs:
             sleep 2
           done
 
-          docker logs aws-emulator
+          docker compose logs aws-emulator
           exit 1
       - name: Direnv export
         run: |
