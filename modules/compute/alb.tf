@@ -59,11 +59,11 @@ resource "aws_lb_target_group" "application" {
   }
 }
 
-# trivy:ignore:AWS-0054 Internal ALB reachable only from the CloudFront VPC origin (http-only); TLS terminates at CloudFront.
-resource "aws_lb_listener" "http" {
+resource "aws_lb_listener" "https" {
   load_balancer_arn = aws_lb.this.arn
   port              = var.application_port
-  protocol          = "HTTP"
+  protocol          = "HTTPS"
+  certificate_arn   = aws_acm_certificate.alb.arn
 
   default_action {
     type             = "forward"

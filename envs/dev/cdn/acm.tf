@@ -23,7 +23,7 @@ resource "aws_route53_record" "cloudfront_certificate_validation" {
   records         = [each.value.resource_record_value]
   ttl             = 60
   type            = each.value.resource_record_type
-  zone_id         = aws_route53_zone.application.zone_id
+  zone_id         = data.aws_route53_zone.application.zone_id
 }
 
 resource "aws_acm_certificate_validation" "cloudfront" {

@@ -10,7 +10,7 @@ output "alb_dns_name" {
 
 output "alb_listener_arn" {
   description = "The ARN of the HTTP listener."
-  value       = aws_lb_listener.http.arn
+  value       = aws_lb_listener.https.arn
 }
 
 output "alb_target_group_arn" {

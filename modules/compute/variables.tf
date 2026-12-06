@@ -27,3 +27,13 @@ variable "vpc_id" {
   description = "VPC ID where the ALB and ECS cluster are deployed."
   type        = string
 }
+
+variable "alb_domain_name" {
+  description = "ALB domain name"
+  type        = string
+}
+
+variable "application_domain_name" {
+  description = "Application domain name"
+  type        = string
+}
