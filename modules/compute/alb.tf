@@ -30,8 +30,10 @@ resource "aws_lb" "this" {
   name               = "${var.env}-${var.product}-alb"
   internal           = true
   load_balancer_type = "application"
-  security_groups    = [aws_security_group.alb.id]
-  subnets            = var.application_subnet_ids
+
+  drop_invalid_header_fields = true
+  security_groups            = [aws_security_group.alb.id]
+  subnets                    = var.application_subnet_ids
 
   tags = {
     Name = "${var.env}-${var.product}-alb"
@@ -57,6 +59,7 @@ resource "aws_lb_target_group" "application" {
   }
 }
 
+# trivy:ignore:AWS-0054 Internal ALB reachable only from the CloudFront VPC origin (http-only); TLS terminates at CloudFront.
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.this.arn
   port              = var.application_port

@@ -21,6 +21,7 @@ resource "aws_cloudfront_vpc_origin" "application" {
   }
 }
 
+# trivy:ignore:AWS-0010 Dev environment; no access log bucket is provisioned for this distribution.
 resource "aws_cloudfront_distribution" "application" {
   enabled         = true
   is_ipv6_enabled = true
