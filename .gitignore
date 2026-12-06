@@ -45,6 +45,7 @@ terraform.rc
 
 # project
 .terraform.lock.hcl
+.aws/emulator/
 .idea/
 .ark/
 .claude/
