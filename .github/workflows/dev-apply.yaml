@@ -41,7 +41,8 @@ jobs:
       - name: Setup aws-emulator
         run: |
           docker compose up -d
-          direnv allow
+          direnv allow .
+          direnv export gha >"$GITHUB_ENV"
       - name: Terraform apply(network)
         working-directory: envs/dev/network
         run: |
