@@ -23,11 +23,6 @@ output "alb_custom_domain_name" {
   value       = local.alb_domain_name
 }
 
-output "route53_name_servers" {
-  description = "Name servers to delegate the emu.example.com hosted zone."
-  value       = aws_route53_zone.application.name_servers
-}
-
 output "vpc_origin_id" {
   description = "The ID of the CloudFront VPC origin."
   value       = module.cdn.vpc_origin_id
