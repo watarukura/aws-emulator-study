@@ -27,7 +27,7 @@ resource "aws_cloudfront_distribution" "application" {
   is_ipv6_enabled = true
   comment         = "${var.env}-${var.product} application distribution"
   web_acl_id      = aws_wafv2_web_acl.cloudfront.arn
-  aliases         = [var.custom_domain_name]
+  aliases         = [var.application_domain_name]
 
   origin {
     domain_name = var.alb_dns_name
@@ -65,7 +65,7 @@ resource "aws_cloudfront_distribution" "application" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = var.cloudfront_certificate_arn
+    acm_certificate_arn      = aws_acm_certificate.cloudfront.arn
     minimum_protocol_version = "TLSv1.2_2021"
     ssl_support_method       = "sni-only"
   }

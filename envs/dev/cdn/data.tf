@@ -1,7 +1,3 @@
-data "aws_route53_zone" "application" {
-  name = local.application_domain_name
-}
-
 data "terraform_remote_state" "compute" {
   backend = "s3"
 

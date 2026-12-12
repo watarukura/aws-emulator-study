@@ -1,7 +1,11 @@
+data "aws_route53_zone" "application" {
+  name = var.application_domain_name
+}
+
 resource "aws_acm_certificate" "cloudfront" {
   provider = aws.virginia
 
-  domain_name       = local.application_domain_name
+  domain_name       = var.application_domain_name
   validation_method = "DNS"
 
   lifecycle {
