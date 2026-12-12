@@ -7,7 +7,7 @@ module "cdn" {
   }
 
   alb_arn                 = data.terraform_remote_state.compute.outputs.alb.arn
-  alb_dns_name            = data.terraform_remote_state.compute.outputs.alb.application.dns_name
+  alb_dns_name            = data.terraform_remote_state.compute.outputs.alb.dns_name
   application_domain_name = local.application_domain_name
   env                     = "dev"
   product                 = "emu"
