@@ -33,7 +33,7 @@ bump:
   parallel: true
   commands:
     aqua:
-      run: aqua upa && aqua up
+      run: aqua upa && aqua up && aqua update-checksum -prune
     pinact:
       run: pinact run -u
     tflint:
@@ -44,3 +44,8 @@ bump:
           /repos/terraform-linters/tflint-ruleset-aws/releases/latest \
           --jq .tag_name | tr -d 'v')
         gsed -i 's/version = "[0-9\.]*"/version = "'"$latest_version"'"/' .tflint.hcl
+    dockerfile:
+      run: dockerfile-pin run --write --update --min-age 3
+    terraform-provider:
+      run: |
+        find ./envs -mindepth 2 -maxdepth 2 -type d -exec tfupdate provider aws {} \;

@@ -8,13 +8,8 @@ variable "alb_dns_name" {
   type        = string
 }
 
-variable "cloudfront_certificate_arn" {
-  description = "The ARN of the ACM certificate for the CloudFront custom domain."
-  type        = string
-}
-
-variable "custom_domain_name" {
-  description = "The custom domain name for the CloudFront distribution."
+variable "application_domain_name" {
+  description = "Application Domain name."
   type        = string
 }
 

@@ -44,7 +44,6 @@ terraform.rc
 # planout
 
 # project
-.terraform.lock.hcl
 .aws/emulator/
 .idea/
 .ark/

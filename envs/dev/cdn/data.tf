@@ -1,7 +1,9 @@
-data "aws_lb" "application" {
-  name = "dev-emu-alb"
-}
+data "terraform_remote_state" "compute" {
+  backend = "s3"
 
-data "aws_route53_zone" "application" {
-  name = local.application_domain_name
+  config = {
+    bucket = "000000000000-tfstate"
+    key    = "dev/compute.tfstate"
+    region = "ap-northeast-1"
+  }
 }
