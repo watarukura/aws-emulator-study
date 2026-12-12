@@ -33,7 +33,7 @@ bump:
   parallel: true
   commands:
     aqua:
-      run: aqua upa && aqua up
+      run: aqua upa && aqua up && aqua update-checksum -prune
     pinact:
       run: pinact run -u
     tflint:
