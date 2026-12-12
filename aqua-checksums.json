@@ -41,6 +41,36 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/azu/dockerfile-pin/v1.7.0/dockerfile-pin_darwin_amd64.tar.gz",
+      "checksum": "5BA9D6AA2F098848C90792864DAF6D8B7E4C61513F7757A49D4862A3F76B9736",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/azu/dockerfile-pin/v1.7.0/dockerfile-pin_darwin_arm64.tar.gz",
+      "checksum": "D2A86D872BCBA4C7D871CFDD1029FF345624F30D0E42EEF3DC8C22F803E0EB59",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/azu/dockerfile-pin/v1.7.0/dockerfile-pin_linux_amd64.tar.gz",
+      "checksum": "2341BE0470AB1C6766E7548158DBEEAD089242BA5F5ADC6F7CB9B08FAA5782B4",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/azu/dockerfile-pin/v1.7.0/dockerfile-pin_linux_arm64.tar.gz",
+      "checksum": "E8C63842611A339419068A65D2C9BE0A8E64B316CB496C7DBBE283ECE839EF4B",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/azu/dockerfile-pin/v1.7.0/dockerfile-pin_windows_amd64.zip",
+      "checksum": "ECBFE90A160614CF5BFDAF8B32C948D7E5AAA8CB615ED17A122561D5F96C721D",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/azu/dockerfile-pin/v1.7.0/dockerfile-pin_windows_arm64.zip",
+      "checksum": "A6F5EEF2FA07E280832D410C874E283ECB294F6BD7F054C128F7356A7F06C3CF",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/betterleaks/betterleaks/v1.10.1/betterleaks_1.10.1_darwin_arm64.tar.gz",
       "checksum": "CA91EB3B006F15478411F235B5E2712FB15CEA74F6701EBADC2364EFE0AF1403",
       "algorithm": "sha256"
@@ -213,6 +243,36 @@
     {
       "id": "github_release/github.com/jdx/jactionlint/v2.7.1/jactionlint_2.7.1_windows_arm64.zip",
       "checksum": "FA03CF4C2A754D304DFA194E593A7FE4B0811FC9D677C3D8C7AF0A40EB6D2DB0",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/minamijoyo/tfupdate/v0.10.3/tfupdate_0.10.3_darwin_amd64.tar.gz",
+      "checksum": "17BE2147D5EBD1F0EA6AEA97B28018A494DEAB7F436820131331C68850CD41C8",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/minamijoyo/tfupdate/v0.10.3/tfupdate_0.10.3_darwin_arm64.tar.gz",
+      "checksum": "3FA0DA51FD1E0DA6DF8834E923094682239F1EE4AA382B6AC2717078C7F8DB28",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/minamijoyo/tfupdate/v0.10.3/tfupdate_0.10.3_linux_amd64.tar.gz",
+      "checksum": "0165A5E9326F3C426766BFA6FBA0F6630127B1FFFA5E1A6A557B6457884F7396",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/minamijoyo/tfupdate/v0.10.3/tfupdate_0.10.3_linux_arm64.tar.gz",
+      "checksum": "FC61718091B5BB9BBCDCAEFAE6B5633514755D68EB628BB874287F9C73C1B572",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/minamijoyo/tfupdate/v0.10.3/tfupdate_0.10.3_windows_amd64.tar.gz",
+      "checksum": "F95FDA2F969FB0C0C41BA3C85FBCDE67004B6AE3F8A2DA395F882B6FDFCBE863",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/minamijoyo/tfupdate/v0.10.3/tfupdate_0.10.3_windows_arm64.tar.gz",
+      "checksum": "97C50073D5AEDF56C60C0B5655A25094ADCB0D218DE36EA5A01A6A1DB2170887",
       "algorithm": "sha256"
     },
     {
