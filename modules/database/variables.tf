@@ -52,3 +52,12 @@ variable "vpc_id" {
   description = "VPC ID where the database and cache are deployed."
   type        = string
 }
+
+variable "rds_instances" {
+  description = "RDS Instances"
+  type = map(
+    object({
+      promotion_tier = number
+    })
+  )
+}
