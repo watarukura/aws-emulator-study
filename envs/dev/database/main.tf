@@ -21,5 +21,14 @@ module "database" {
   skip_final_snapshot         = true
   valkey_major_engine_version = "9"
   vpc_id                      = data.aws_vpc.dev.id
+
+  rds_instances = {
+    "01" = {
+      promotion_tier = 1
+    }
+    "02" = {
+      promotion_tier = 1
+    }
+  }
 }
 

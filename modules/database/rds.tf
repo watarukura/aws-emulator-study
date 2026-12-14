@@ -40,17 +40,17 @@ resource "aws_rds_cluster" "postgresql" {
 }
 
 resource "aws_rds_cluster_instance" "postgresql" {
-  for_each = toset(var.database_availability_zones)
+  for_each = var.rds_instances
 
-  identifier                 = "${var.env}-${var.product}-postgresql-${each.value}"
+  identifier                 = "${var.env}-${var.product}-postgresql-${each.key}"
   cluster_identifier         = aws_rds_cluster.postgresql.id
   instance_class             = var.database_instance_class
   engine                     = aws_rds_cluster.postgresql.engine
-  availability_zone          = each.value
   publicly_accessible        = false
   auto_minor_version_upgrade = true
+  promotion_tier             = each.value.promotion_tier
 
   tags = {
-    Name = "${var.env}-${var.product}-postgresql-${each.value}"
+    Name = "${var.env}-${var.product}-postgresql-${each.key}"
   }
 }
