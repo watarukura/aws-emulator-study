@@ -5,6 +5,7 @@ on:
     paths:
       - envs/**/*.tf
       - modules/**/*.tf
+      - .github/workflows/dev-apply.yaml
     types:
       - opened
       - synchronize
@@ -35,6 +36,17 @@ jobs:
           key: v2-aqua-installer-${{runner.os}}-${{runner.arch}}-${{hashFiles('aqua.yaml')}}
           restore-keys: |
             v2-aqua-installer-${{runner.os}}-${{runner.arch}}-
+      - name: Cache Terraform providers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/terraform-plugin-cache
+          key: v1-terraform-provider-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('envs/**/.terraform.lock.hcl') }}
+          restore-keys: |
+            v1-terraform-provider-${{ runner.os }}-${{ runner.arch }}-
+      - name: Create Terraform plugin cache
+        run: |
+          echo "TF_PLUGIN_CACHE_DIR=$RUNNER_TEMP/terraform-plugin-cache" >>"$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/terraform-plugin-cache"
       - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
           aqua_version: v2.66.1
@@ -60,19 +72,20 @@ jobs:
           tfcmt -var "target:envs/dev/compute" apply -- terraform apply -auto-approve
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Terraform apply(cdn)
-        working-directory: envs/dev/cdn
+      - name: Terraform init(cdn, database)
         run: |
-          terraform init
-          tfcmt -var "target:envs/dev/cdn" apply -- terraform apply -auto-approve
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Terraform apply(database)
-        working-directory: envs/dev/database
-        run: |
-          terraform init
-          tfcmt -var "target:envs/dev/database" apply -- terraform apply -auto-approve
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          terraform -chdir=envs/dev/cdn init
+          terraform -chdir=envs/dev/database init
+      - parallel:
+          - name: Terraform apply(cdn)
+            working-directory: envs/dev/cdn
+            run: tfcmt -var "target:envs/dev/cdn" apply -- terraform apply -auto-approve
+            env:
+              GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          - name: Terraform apply(database)
+            working-directory: envs/dev/database
+            run: tfcmt -var "target:envs/dev/database" apply -- terraform apply -auto-approve
+            env:
+              GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 
